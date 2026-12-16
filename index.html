@@ -76,14 +76,58 @@
 
     <!-- Script -->
     <script>
-        const products = [
-            { id: 1, name: 'సోనా మసూరి బియ్యం (10kg)', price: 450, category: 'బియ్యం & పప్పులు', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80' },
-            { id: 2, name: 'కంది పప్పు (1kg)', price: 160, category: 'బియ్యం & పప్పులు', image: 'https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&w=300&q=80' },
-            { id: 3, name: 'వేరుశనగ నూనె (1L)', price: 155, category: 'నూనె & మాసాలాలు', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80' },
-            { id: 4, name: 'టీ పౌడర్ (500g)', price: 210, category: 'పానీయాలు & స్నాక్స్', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80' },
-            { id: 5, name: 'ఉప్పు (1kg)', price: 25, category: 'నూనె & మాసాలాలు', image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=300&q=80' },
-            { id: 6, name: 'పంచదార (1kg)', price: 45, category: 'బియ్యం & పప్పులు', image: 'https://images.unsplash.com/photo-1517093722534-ea71d65bbbc6?auto=format&fit=crop&w=300&q=80' }
-        ];
+        ​<pre>[
+{
+"id": "p1",
+"name": "Aashirvaad Atta",
+"category": "Cereals and cereal products",
+"weight": "10 kg",
+"mrp": 450,
+"sellingPrice": 420,
+"gst": 0,
+"stock": 25
+},
+{
+"id": "p2",
+"name": "Fortune Sunlite Sunflower Oil",
+"category": "Fats and oils",
+"weight": "1 L",
+"mrp": 140,
+"sellingPrice": 130,
+"gst": 5,
+"stock": 40
+},
+{
+"id": "p3",
+"name": "Tata Salt",
+"category": "Salts, spices, soups, sauces",
+"weight": "1 kg",
+"mrp": 28,
+"sellingPrice": 26,
+"gst": 0,
+"stock": 50
+},
+{
+"id": "p4",
+"name": "Toor Dal (Splits)",
+"category": "Cereals and pulses",
+"weight": "1 kg",
+"mrp": 150,
+"sellingPrice": 140,
+"gst": 0,
+"stock": 30
+},
+{
+"id": "p5",
+"name": "Surf Excel Detergent Powder",
+"category": "Household items",
+"weight": "1 kg",
+"mrp": 140,
+"sellingPrice": 130,
+"gst": 18,
+"stock": 20
+}
+]</pre>
 
         let cart = {};
         let orders = JSON.parse(localStorage.getItem('srr_orders')) || [];
