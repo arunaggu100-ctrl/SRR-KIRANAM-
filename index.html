@@ -1,12 +1,13 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="te"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8" /&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
-  &lt;title&gt;SRR కిరాణా &amp; జనరల్ స్టోర్ — కస్టమర్ ఆర్డరింగ్&lt;/title&gt;
-  &lt;style&gt;
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRR కిరాణా &amp; జనరల్ స్టోర్ — కస్టమర్ ఆర్డరింగ్</title>
+  <style>
     :root { --primary: #1b5e20; --accent: #ff6f00; --bg: #f6f8f6; --card: #ffffff; --text: #1f2937; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
     header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
     header h1 { margin: 0; font-size: 1.15rem; }
@@ -18,52 +19,61 @@
     .item h3 { margin: 0 0 4px; font-size: .95rem; }
     .item .unit { font-size: .8rem; color: #64748b; }
     .item .price { font-weight: 700; color: var(--primary); margin: 8px 0; font-size: 1rem; }
-    .qty-row { display: flex; align-items: center; gap: 8px; }
+    .empty-msg { grid-column: 1 / -1; text-align: center; color: #64748b; padding: 20px; background: var(--card); border-radius: 12px; }
+    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     button { border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: not-allowed; }
     .btn-add { background: var(--primary); color: #fff; width: 100%; }
-    .btn-qty { background: #e2e8f0; color: #0f172a; padding: 6px 12px; }
+    .btn-qty { background: #e2e8f0; color: #0f172a; padding: 6px 14px; }
     .checkout-box { background: var(--card); border-radius: 12px; padding: 14px; margin-top: 16px; box-shadow: 0 1px 5px rgba(0,0,0,.08); }
     .checkout-box h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .order-preview { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 12px; font-size: .88rem; }
+    .order-preview ul { margin: 0; padding-left: 18px; }
+    .order-preview .preview-total { margin-top: 6px; font-weight: 700; color: var(--primary); }
     input, select, textarea { width: 100%; padding: 9px 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .92rem; }
     .btn-order { background: var(--accent); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
-    .status-banner { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: 12px; border-radius: 10px; margin-top: 12px; display: none; }
+    .status-banner { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: 12px; border-radius: 10px; margin-top: 12px; display: none; line-height: 1.5; }
+    .status-banner.error { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .status-banner a.pay-btn { display: inline-block; margin-top: 8px; background: #1b5e20; color: #fff; padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .status-banner a.wa-link { display: inline-block; margin-top: 8px; color: #065f46; font-weight: 700; text-decoration: underline; }
     .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;header&gt;
-  &lt;h1&gt;SRR కిరాణా &amp; జనరల్ స్టోర్&lt;/h1&gt;
-  &lt;p&gt;నస్పూర్, మంచిర్యాల • ఫోన్ / WhatsApp: 7780727874 • UPI: 7780727874-3@ybl&lt;/p&gt;
-&lt;/header&gt;
+  </style>
+</head>
+<body>
+<header>
+  <h1>SRR కిరాణా &amp; జనరల్ స్టోర్</h1>
+  <p>నస్పూర్, మంచిర్యాల • ఫోన్ / WhatsApp: 7780727874 • UPI: 7780727874-3@ybl</p>
+</header>
 
-&lt;div class="container"&gt;
-  &lt;input id="search" class="search-box" type="search" placeholder="సరుకులు వెతకండి (ఉదా: బియ్యం, నూనె, పప్పు)..." oninput="renderProducts()" /&gt;
-  &lt;div id="productGrid" class="grid"&gt;&lt;/div&gt;
+<div class="container">
+  <input id="search" class="search-box" type="search" placeholder="సరుకులు వెతకండి (ఉదా: బియ్యం, నూనె, పప్పు)..." oninput="renderProducts()" />
+  <div id="productGrid" class="grid"></div>
 
-  &lt;div class="checkout-box" id="checkoutSection"&gt;
-    &lt;h2&gt;ఆర్డర్ వివరాలు (Customer Checkout)&lt;/h2&gt;
-    &lt;input id="custName" type="text" placeholder="కస్టమర్ పేరు *" required /&gt;
-    &lt;input id="custPhone" type="tel" placeholder="మొబైల్ నంబర్ *" required /&gt;
-    &lt;select id="deliveryMode" onchange="toggleAddress()"&gt;
-      &lt;option value="HOME_DELIVERY"&gt;హోమ్ డెలివరీ (Home Delivery)&lt;/option&gt;
-      &lt;option value="STORE_PICKUP"&gt;స్టోర్ పికప్ (Store Pickup)&lt;/option&gt;
-    &lt;/select&gt;
-    &lt;textarea id="custAddress" rows="2" placeholder="డెలివరీ చిరునామా (నస్పూర్ / ప్రగతి నగర్ / పటేల్ కాలనీ)"&gt;&lt;/textarea&gt;
-    &lt;select id="payMethod"&gt;
-      &lt;option value="UPI"&gt;UPI చెల్లింపు (7780727874-3@ybl)&lt;/option&gt;
-      &lt;option value="COD"&gt;డెలివరీ సమయంలో నగదు (Cash on Delivery)&lt;/option&gt;
-    &lt;/select&gt;
-    &lt;button class="btn-order" onclick="placeOrder()"&gt;ఆర్డర్ పంపండి (POS అలారం ట్రిగ్గర్)&lt;/button&gt;
-    &lt;div id="orderStatus" class="status-banner"&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
+  <div class="checkout-box" id="checkoutSection">
+    <h2>ఆర్డర్ వివరాలు (Customer Checkout)</h2>
+    <div id="orderPreview" class="order-preview" style="display:none;"></div>
+    <input id="custName" type="text" placeholder="కస్టమర్ పేరు *" required />
+    <input id="custPhone" type="tel" inputmode="numeric" placeholder="మొబైల్ నంబర్ (10 అంకెలు) *" required />
+    <select id="deliveryMode" onchange="toggleAddress()">
+      <option value="HOME_DELIVERY">హోమ్ డెలివరీ (Home Delivery)</option>
+      <option value="STORE_PICKUP">స్టోర్ పికప్ (Store Pickup)</option>
+    </select>
+    <textarea id="custAddress" rows="2" placeholder="డెలివరీ చిరునామా * (నస్పూర్ / ప్రగతి నగర్ / పటేల్ కాలనీ)"></textarea>
+    <select id="payMethod">
+      <option value="UPI">UPI చెల్లింపు (7780727874-3@ybl)</option>
+      <option value="COD">డెలివరీ సమయంలో నగదు (Cash on Delivery)</option>
+    </select>
+    <button id="orderBtn" class="btn-order" onclick="placeOrder()">ఆర్డర్ పంపండి (POS అలారం ట్రిగ్గర్)</button>
+    <div id="orderStatus" class="status-banner"></div>
+  </div>
+</div>
 
-&lt;div class="cart-bar"&gt;
-  &lt;span id="cartSummary"&gt;కార్ట్: 0 ఐటమ్స్ • ₹0&lt;/span&gt;
-  &lt;a href="#checkoutSection" style="color:#fbbf24;text-decoration:none;font-weight:700;"&gt;ఆర్డర్ చేయండి ↑&lt;/a&gt;
-&lt;/div&gt;
+<div class="cart-bar">
+  <span id="cartSummary">కార్ట్: 0 ఐటమ్స్ • ₹0</span>
+  <a href="#checkoutSection" style="color:#fbbf24;text-decoration:none;font-weight:700;">ఆర్డర్ చేయండి ↑</a>
+</div>
 
-&lt;script type="module"&gt;
+<script type="module">
   // 1. Firebase Realtime Database SDK (మీ Firebase Config ఇక్కడ ఉంచండి)
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -77,15 +87,29 @@
 
   let db = null;
   try {
-    if (!firebaseConfig.apiKey.startsWith("YOUR_")) {
+    const isConfigured =
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("YOUR_") &&
+      !firebaseConfig.databaseURL.includes("YOUR_PROJECT");
+    if (isConfigured) {
       const app = initializeApp(firebaseConfig);
       db = getDatabase(app);
     }
-  } catch (e) { console.warn("Local fallback mode active", e); }
+  } catch (e) {
+    console.warn("Local fallback mode active", e);
+  }
 
   const STORE_WHATSAPP = "917780727874";
   const STORE_UPI = "7780727874-3@ybl";
-  const SYNC_CHANNEL = new BroadcastChannel("srr_kiranam_orders");
+
+  let SYNC_CHANNEL = null;
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      SYNC_CHANNEL = new BroadcastChannel("srr_kiranam_orders");
+    }
+  } catch (e) {
+    console.warn("BroadcastChannel unavailable", e);
+  }
 
   const PRODUCTS = [
     { id: "P01", te: "సోనా మసూరి బియ్యం", en: "Sona Masoori Rice", unit: "25 kg", price: 1350 },
@@ -99,30 +123,83 @@
   ];
 
   const cart = {};
+  let unsubscribeStatus = null;
+
+  function getCartItems() {
+    return Object.entries(cart)
+      .map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return null;
+        return { id, name: p.te, unit: p.unit, qty, price: p.price, subtotal: p.price * qty };
+      })
+      .filter(Boolean);
+  }
 
   window.renderProducts = function () {
     const q = document.getElementById("search").value.trim().toLowerCase();
     const grid = document.getElementById("productGrid");
     grid.innerHTML = "";
-    PRODUCTS.filter(p =&gt; p.te.toLowerCase().includes(q) || p.en.toLowerCase().includes(q)).forEach(p =&gt; {
+
+    const filtered = PRODUCTS.filter(
+      p => p.te.toLowerCase().includes(q) || p.en.toLowerCase().includes(q)
+    );
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-msg";
+      empty.textContent = "మీ వెతుకులాటకు సరిపోయే సరుకులు దొరకలేదు.";
+      grid.appendChild(empty);
+      updateCartBar();
+      return;
+    }
+
+    filtered.forEach(p => {
       const qty = cart[p.id] || 0;
       const card = document.createElement("div");
       card.className = "item";
-      card.innerHTML = `
-        &lt;div&gt;
-          &lt;h3&gt;${p.te}&lt;/h3&gt;
-          &lt;div class="unit"&gt;${p.en} • ${p.unit}&lt;/div&gt;
-          &lt;div class="price"&gt;₹${p.price}&lt;/div&gt;
-        &lt;/div&gt;
-        ${qty === 0
-          ? `&lt;button class="btn-add" onclick="updateQty('${p.id}', 1)"&gt;+ జతచేయండి&lt;/button&gt;`
-          : `&lt;div class="qty-row"&gt;
-              &lt;button class="btn-qty" onclick="updateQty('${p.id}', -1)"&gt;-&lt;/button&gt;
-              &lt;strong&gt;${qty}&lt;/strong&gt;
-              &lt;button class="btn-qty" onclick="updateQty('${p.id}', 1)"&gt;+&lt;/button&gt;
-            &lt;/div&gt;`}`;
+
+      const info = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = p.te;
+      const unit = document.createElement("div");
+      unit.className = "unit";
+      unit.textContent = `${p.en} • ${p.unit}`;
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = `₹${p.price}`;
+      info.append(title, unit, price);
+      card.appendChild(info);
+
+      if (qty === 0) {
+        const addBtn = document.createElement("button");
+        addBtn.className = "btn-add";
+        addBtn.textContent = "+ జతచేయండి";
+        addBtn.addEventListener("click", () => updateQty(p.id, 1));
+        card.appendChild(addBtn);
+      } else {
+        const row = document.createElement("div");
+        row.className = "qty-row";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.className = "btn-qty";
+        minusBtn.textContent = "-";
+        minusBtn.addEventListener("click", () => updateQty(p.id, -1));
+
+        const qtyText = document.createElement("strong");
+        qtyText.textContent = String(qty);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.className = "btn-qty";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", () => updateQty(p.id, 1));
+
+        row.append(minusBtn, qtyText, plusBtn);
+        card.appendChild(row);
+      }
+
       grid.appendChild(card);
     });
+
     updateCartBar();
   };
 
@@ -133,12 +210,31 @@
   };
 
   function updateCartBar() {
-    let count = 0, total = 0;
-    for (const [id, qty] of Object.entries(cart)) {
-      const p = PRODUCTS.find(x =&gt; x.id === id);
-      if (p) { count += qty; total += p.price * qty; }
-    }
+    const items = getCartItems();
+    const count = items.reduce((s, x) => s + x.qty, 0);
+    const total = items.reduce((s, x) => s + x.subtotal, 0);
+
     document.getElementById("cartSummary").textContent = `కార్ట్: ${count} ఐటమ్స్ • ₹${total}`;
+
+    const preview = document.getElementById("orderPreview");
+    preview.innerHTML = "";
+    if (items.length === 0) {
+      preview.style.display = "none";
+      return;
+    }
+
+    const list = document.createElement("ul");
+    items.forEach(i => {
+      const li = document.createElement("li");
+      li.textContent = `${i.name} (${i.unit}) × ${i.qty} = ₹${i.subtotal}`;
+      list.appendChild(li);
+    });
+    const totalDiv = document.createElement("div");
+    totalDiv.className = "preview-total";
+    totalDiv.textContent = `మొత్తం: ₹${total}`;
+
+    preview.append(list, totalDiv);
+    preview.style.display = "block";
   }
 
   window.toggleAddress = function () {
@@ -147,30 +243,77 @@
   };
 
   function saveOrderLocally(order) {
-    const list = JSON.parse(localStorage.getItem("srr_orders_v1") || "[]");
-    list.unshift(order);
-    localStorage.setItem("srr_orders_v1", JSON.stringify(list));
-    SYNC_CHANNEL.postMessage({ type: "NEW_ORDER", order });
+    try {
+      const list = JSON.parse(localStorage.getItem("srr_orders_v1") || "[]");
+      list.unshift(order);
+      localStorage.setItem("srr_orders_v1", JSON.stringify(list));
+    } catch (e) {
+      console.warn("LocalStorage save failed", e);
+    }
+    if (SYNC_CHANNEL) {
+      SYNC_CHANNEL.postMessage({ type: "NEW_ORDER", order });
+    }
+  }
+
+  function showStatus(message, { isError = false, upiUrl = null, waUrl = null, total = 0 } = {}) {
+    const banner = document.getElementById("orderStatus");
+    banner.className = isError ? "status-banner error" : "status-banner";
+    banner.innerHTML = "";
+
+    const msgDiv = document.createElement("div");
+    msgDiv.textContent = message;
+    banner.appendChild(msgDiv);
+
+    if (upiUrl) {
+      const payA = document.createElement("a");
+      payA.href = upiUrl;
+      payA.className = "pay-btn";
+      payA.textContent = `UPI యాప్‌లో ₹${total} చెల్లించండి`;
+      banner.appendChild(payA);
+      banner.appendChild(document.createElement("br"));
+    }
+
+    if (waUrl) {
+      const waA = document.createElement("a");
+      waA.href = waUrl;
+      waA.target = "_blank";
+      waA.rel = "noopener noreferrer";
+      waA.className = "wa-link";
+      waA.textContent = "WhatsApp లో కూడా పంపండి →";
+      banner.appendChild(waA);
+    }
+
+    banner.style.display = "block";
+    banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function normalizePhone(raw) {
+    const digits = raw.replace(/\D/g, "");
+    if (digits.length === 10) return digits;
+    if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+    return null;
   }
 
   window.placeOrder = async function () {
     const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
+    const rawPhone = document.getElementById("custPhone").value.trim();
+    const phone = normalizePhone(rawPhone);
     const mode = document.getElementById("deliveryMode").value;
     const address = document.getElementById("custAddress").value.trim();
     const payMethod = document.getElementById("payMethod").value;
-
-    const items = Object.entries(cart).map(([id, qty]) =&gt; {
-      const p = PRODUCTS.find(x =&gt; x.id === id);
-      return { id, name: p.te, unit: p.unit, qty, price: p.price, subtotal: p.price * qty };
-    });
+    const items = getCartItems();
 
     if (!name || !phone || items.length === 0) {
-      alert("దయచేసి పేరు, మొబైల్ నంబర్ మరియు కనీసం ఒక సరుకు ఎంచుకోండి.");
+      showStatus("దయచేసి పేరు, సరైన 10 అంకెల మొబైల్ నంబర్ మరియు కనీసం ఒక సరుకు ఎంచుకోండి.", { isError: true });
       return;
     }
 
-    const total = items.reduce((s, x) =&gt; s + x.subtotal, 0);
+    if (mode === "HOME_DELIVERY" && !address) {
+      showStatus("హోమ్ డెలివరీ కోసం దయచేసి చిరునామా నమోదు చేయండి.", { isError: true });
+      return;
+    }
+
+    const total = items.reduce((s, x) => s + x.subtotal, 0);
     const orderId = "SRR-" + Date.now().toString().slice(-6);
     const orderPayload = {
       orderId,
@@ -187,43 +330,88 @@
       createdAt: Date.now()
     };
 
-    // A. Firebase Realtime DB పుష్ (క్రాస్-డివైస్ రియల్-టైమ్ అలారం కోసం)
-    if (db) {
-      const newRef = push(ref(db, "orders"));
-      await set(newRef, orderPayload);
-      listenOrderStatus(newRef.key, orderPayload);
+    const btn = document.getElementById("orderBtn");
+    btn.disabled = true;
+    btn.textContent = "ఆర్డర్ పంపుతోంది...";
+
+    let syncedToCloud = false;
+    try {
+      // A. Firebase Realtime DB పుష్ (క్రాస్-డివైస్ రియల్-టైమ్ అలారం కోసం)
+      if (db) {
+        const newRef = push(ref(db, "orders"));
+        await set(newRef, orderPayload);
+        listenOrderStatus(newRef.key, orderPayload);
+        syncedToCloud = true;
+      }
+    } catch (err) {
+      console.error("Firebase push failed:", err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "ఆర్డర్ పంపండి (POS అలారం ట్రిగ్గర్)";
     }
 
     // B. Same-device / Fallback Sync (LocalStorage + BroadcastChannel)
     saveOrderLocally(orderPayload);
 
-    const banner = document.getElementById("orderStatus");
-    banner.style.display = "block";
-    banner.innerHTML = `✅ ఆర్డర్ &lt;strong&gt;${orderId}&lt;/strong&gt; నమోదైంది! స్టోర్ కౌంటర్‌లో అలారం మోగుతోంది. మొత్తం: &lt;strong&gt;₹${total}&lt;/strong&gt;`;
+    // Clear cart after order is captured to avoid duplicate submissions
+    for (const key of Object.keys(cart)) delete cart[key];
+    renderProducts();
 
-    // C. UPI చెల్లింపు లేదా WhatsApp నిర్ధారణ
-    if (payMethod === "UPI") {
-      const upiLink = `upi://pay?pa=${STORE_UPI}&amp;pn=SRR%20KIRANAM&amp;am=${total}&amp;cu=INR&amp;tn=${orderId}`;
-      banner.innerHTML += `&lt;br&gt;&lt;a href="${upiLink}" style="display:inline-block;margin-top:8px;background:#1b5e20;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;"&gt;UPI యాప్‌లో ₹${total} చెల్లించండి&lt;/a&gt;`;
-    }
+    // C. UPI చెల్లింపు మరియు WhatsApp నిర్ధారణ లింకులు
+    const upiUrl = payMethod === "UPI"
+      ? `upi://pay?pa=${encodeURIComponent(STORE_UPI)}&pn=${encodeURIComponent("SRR KIRANAM")}&am=${total}&cu=INR&tn=${encodeURIComponent(orderId)}`
+      : null;
 
-    const summaryLines = items.map(i =&gt; `• ${i.name} (${i.unit}) x${i.qty} = ₹${i.subtotal}`).join("%0A");
-    const waText = `*SRR కిరాణా కొత్త ఆర్డర్ (${orderId})*%0Aపేరు: ${name} (${phone})%0Aవిధానం: ${mode}%0A${summaryLines}%0A*మొత్తం: ₹${total}* (${payMethod})`;
-    banner.innerHTML += `&lt;br&gt;&lt;a target="_blank" href="https://wa.me/${STORE_WHATSAPP}?text=${waText}" style="display:inline-block;margin-top:8px;color:#065f46;font-weight:700;"&gt;WhatsApp లో కూడా పంపండి →&lt;/a&gt;`;
+    const summaryLines = items
+      .map(i => `• ${i.name} (${i.unit}) x${i.qty} = ₹${i.subtotal}`)
+      .join("\n");
+    const waText = [
+      `*SRR కిరాణా కొత్త ఆర్డర్ (${orderId})*`,
+      `పేరు: ${name} (${phone})`,
+      `విధానం: ${mode === "HOME_DELIVERY" ? "Home Delivery" : "Store Pickup"}`,
+      ...(mode === "HOME_DELIVERY" ? [`చిరునామా: ${address}`] : []),
+      summaryLines,
+      `*మొత్తం: ₹${total}* (${payMethod})`
+    ].join("\n");
+    const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+
+    const syncNote = syncedToCloud
+      ? "స్టోర్ కౌంటర్‌లో అలారం మోగుతోంది."
+      : "స్థానికంగా సేవ్ చేయబడింది — దయచేసి WhatsApp ద్వారా కూడా నిర్ధారించండి.";
+
+    showStatus(`✅ ఆర్డర్ ${orderId} నమోదైంది! ${syncNote} మొత్తం: ₹${total}`, {
+      upiUrl,
+      waUrl,
+      total
+    });
   };
 
   function listenOrderStatus(firebaseKey, order) {
-    onValue(ref(db, `orders/${firebaseKey}/status`), (snap) =&gt; {
+    if (unsubscribeStatus) {
+      unsubscribeStatus();
+      unsubscribeStatus = null;
+    }
+
+    const statusMap = {
+      ACCEPTED: "స్టోర్ అంగీకరించింది",
+      PACKING: "ప్యాకింగ్ జరుగుతోంది",
+      OUT_FOR_DELIVERY: "డెలివరీకి బయలుదేరింది",
+      DELIVERED: "డెలివరీ పూర్తయింది",
+      CANCELLED: "ఆర్డర్ రద్దు చేయబడింది",
+      REJECTED: "స్టోర్ తిరస్కరించింది"
+    };
+
+    unsubscribeStatus = onValue(ref(db, `orders/${firebaseKey}/status`), (snap) => {
       const st = snap.val();
-      if (!st) return;
-      const map = { ACCEPTED: "స్టోర్ అంగీకరించింది", PACKING: "ప్యాకింగ్ జరుగుతోంది", OUT_FOR_DELIVERY: "డెలివరీకి బయలుదేరింది", DELIVERED: "డెలివరీ పూర్తయింది" };
-      if (map[st]) {
-        document.getElementById("orderStatus").innerHTML = `🔔 ఆర్డర్ &lt;strong&gt;${order.orderId}&lt;/strong&gt; తాజా స్థితి: &lt;strong&gt;${map[st]}&lt;/strong&gt;`;
-      }
+      if (!st || !statusMap[st]) return;
+      showStatus(`🔔 ఆర్డర్ ${order.orderId} తాజా స్థితి: ${statusMap[st]}`, {
+        isError: st === "CANCELLED" || st === "REJECTED"
+      });
     });
   }
 
+  toggleAddress();
   renderProducts();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+</body>
+</html>
