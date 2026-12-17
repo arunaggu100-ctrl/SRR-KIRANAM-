@@ -1,314 +1,229 @@
-<!DOCTYPE html>
-<html lang="te">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRR KIRANAM - ఆన్‌లైన్ స్టోర్ మరియు POS</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
-</head>
-<body class="bg-gray-100 text-gray-900 min-h-screen">
-    <!-- App Container -->
-    <div id="app" class="max-w-md mx-auto bg-white min-h-screen flex flex-col shadow-xl">
-        <!-- Header -->
-        <header class="bg-emerald-700 text-white p-4 sticky top-0 z-40 flex justify-between items-center shadow-md cursor-pointer" id="headerArea">
-            <div>
-                <h1 id="shopTitle" class="text-xl font-bold">SRR KIRANAM</h1>
-                <p class="text-xs text-emerald-100">పటేల్ కాలనీ, నస్పూర్</p>
-            </div>
-        </header>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="te"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;SRR కిరాణా &amp; జనరల్ స్టోర్ — కస్టమర్ ఆర్డరింగ్&lt;/title&gt;
+  &lt;style&gt;
+    :root { --primary: #1b5e20; --accent: #ff6f00; --bg: #f6f8f6; --card: #ffffff; --text: #1f2937; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 4px 0 0; font-size: .82rem; opacity: .9; }
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .search-box { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: .95rem; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .item { background: var(--card); border-radius: 12px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); display: flex; flex-direction: column; justify-content: space-between; }
+    .item h3 { margin: 0 0 4px; font-size: .95rem; }
+    .item .unit { font-size: .8rem; color: #64748b; }
+    .item .price { font-weight: 700; color: var(--primary); margin: 8px 0; font-size: 1rem; }
+    .qty-row { display: flex; align-items: center; gap: 8px; }
+    button { border: none; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+    .btn-add { background: var(--primary); color: #fff; width: 100%; }
+    .btn-qty { background: #e2e8f0; color: #0f172a; padding: 6px 12px; }
+    .checkout-box { background: var(--card); border-radius: 12px; padding: 14px; margin-top: 16px; box-shadow: 0 1px 5px rgba(0,0,0,.08); }
+    .checkout-box h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    input, select, textarea { width: 100%; padding: 9px 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .92rem; }
+    .btn-order { background: var(--accent); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
+    .status-banner { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; padding: 12px; border-radius: 10px; margin-top: 12px; display: none; }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;SRR కిరాణా &amp; జనరల్ స్టోర్&lt;/h1&gt;
+  &lt;p&gt;నస్పూర్, మంచిర్యాల • ఫోన్ / WhatsApp: 7780727874 • UPI: 7780727874-3@ybl&lt;/p&gt;
+&lt;/header&gt;
 
-        <!-- Customer View -->
-        <div id="customerView" class="flex-1 flex flex-col">
-            <!-- Search -->
-            <div class="p-3 bg-gray-50 border-b">
-                <input type="text" id="searchInput" placeholder="వస్తువుల కోసం వెతకండి..." class="w-full p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            </div>
+&lt;div class="container"&gt;
+  &lt;input id="search" class="search-box" type="search" placeholder="సరుకులు వెతకండి (ఉదా: బియ్యం, నూనె, పప్పు)..." oninput="renderProducts()" /&gt;
+  &lt;div id="productGrid" class="grid"&gt;&lt;/div&gt;
 
-            <!-- Categories -->
-            <div class="flex overflow-x-auto p-3 gap-2 border-b scrollbar-none">
-                <button class="category-btn bg-emerald-700 text-white px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-category="అన్నీ">అన్నీ</button>
-                <button class="category-btn bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-category="బియ్యం & పప్పులు">బియ్యం & పప్పులు</button>
-                <button class="category-btn bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-category="నూనె & మాసాలాలు">నూనె & మాసాలాలు</button>
-                <button class="category-btn bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-category="పానీయాలు & స్నాక్స్">పానీయాలు & స్నాక్స్</button>
-            </div>
+  &lt;div class="checkout-box" id="checkoutSection"&gt;
+    &lt;h2&gt;ఆర్డర్ వివరాలు (Customer Checkout)&lt;/h2&gt;
+    &lt;input id="custName" type="text" placeholder="కస్టమర్ పేరు *" required /&gt;
+    &lt;input id="custPhone" type="tel" placeholder="మొబైల్ నంబర్ *" required /&gt;
+    &lt;select id="deliveryMode" onchange="toggleAddress()"&gt;
+      &lt;option value="HOME_DELIVERY"&gt;హోమ్ డెలివరీ (Home Delivery)&lt;/option&gt;
+      &lt;option value="STORE_PICKUP"&gt;స్టోర్ పికప్ (Store Pickup)&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;textarea id="custAddress" rows="2" placeholder="డెలివరీ చిరునామా (నస్పూర్ / ప్రగతి నగర్ / పటేల్ కాలనీ)"&gt;&lt;/textarea&gt;
+    &lt;select id="payMethod"&gt;
+      &lt;option value="UPI"&gt;UPI చెల్లింపు (7780727874-3@ybl)&lt;/option&gt;
+      &lt;option value="COD"&gt;డెలివరీ సమయంలో నగదు (Cash on Delivery)&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button class="btn-order" onclick="placeOrder()"&gt;ఆర్డర్ పంపండి (POS అలారం ట్రిగ్గర్)&lt;/button&gt;
+    &lt;div id="orderStatus" class="status-banner"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-            <!-- Product Grid -->
-            <div id="productGrid" class="grid grid-cols-2 gap-3 p-4 flex-1">
-                <!-- Products injected by JS -->
-            </div>
-        </div>
+&lt;div class="cart-bar"&gt;
+  &lt;span id="cartSummary"&gt;కార్ట్: 0 ఐటమ్స్ • ₹0&lt;/span&gt;
+  &lt;a href="#checkoutSection" style="color:#fbbf24;text-decoration:none;font-weight:700;"&gt;ఆర్డర్ చేయండి ↑&lt;/a&gt;
+&lt;/div&gt;
 
-        <!-- Shopkeeper View (Hidden by default) -->
-        <div id="posView" class="hidden flex-1 flex flex-col p-4 bg-gray-50">
-            <h2 class="text-lg font-bold mb-4 text-emerald-800">షాప్‌కీపర్ కంట్రోల్ ప్యానెల్</h2>
-            <div class="grid grid-cols-2 gap-4 mb-6">
-                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-emerald-500">
-                    <p class="text-sm text-gray-500">ఈరోజు ఆర్డర్లు</p>
-                    <p id="todayOrdersCount" class="text-2xl font-bold text-gray-800">0</p>
-                </div>
-                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-amber-500">
-                    <p class="text-sm text-gray-500">ఈరోజు అమ్మకాలు</p>
-                    <p id="todaySalesAmount" class="text-2xl font-bold text-gray-800">₹0</p>
-                </div>
-            </div>
+&lt;script type="module"&gt;
+  // 1. Firebase Realtime Database SDK (మీ Firebase Config ఇక్కడ ఉంచండి)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-            <h3 class="font-semibold text-gray-700 mb-2">ఇటీవలి ఆర్డర్లు</h3>
-            <div id="ordersList" class="space-y-3">
-                <!-- Orders injected by JS -->
-            </div>
-        </div>
+  const firebaseConfig = {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT"
+  };
 
-        <!-- Cart Bar (Customer) -->
-        <div id="cartBar" class="bg-emerald-800 text-white p-4 flex justify-between items-center sticky bottom-0 z-40">
-            <div>
-                <p id="cartCount" class="text-xs text-emerald-200">0 వస్తువులు ఎంచుకున్నారు</p>
-                <p id="cartTotal" class="text-lg font-bold">మొత్తం: ₹0</p>
-            </div>
-            <button id="viewCartBtn" class="bg-amber-500 px-5 py-2 rounded-lg font-semibold text-sm shadow">
-                ఆర్డర్ పూర్తి చేయండి
-            </button>
-        </div>
-    </div>
+  let db = null;
+  try {
+    if (!firebaseConfig.apiKey.startsWith("YOUR_")) {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+    }
+  } catch (e) { console.warn("Local fallback mode active", e); }
 
-    <!-- Script -->
-    <script>
-        ​<pre>[
-{
-"id": "p1",
-"name": "Aashirvaad Atta",
-"category": "Cereals and cereal products",
-"weight": "10 kg",
-"mrp": 450,
-"sellingPrice": 420,
-"gst": 0,
-"stock": 25
-},
-{
-"id": "p2",
-"name": "Fortune Sunlite Sunflower Oil",
-"category": "Fats and oils",
-"weight": "1 L",
-"mrp": 140,
-"sellingPrice": 130,
-"gst": 5,
-"stock": 40
-},
-{
-"id": "p3",
-"name": "Tata Salt",
-"category": "Salts, spices, soups, sauces",
-"weight": "1 kg",
-"mrp": 28,
-"sellingPrice": 26,
-"gst": 0,
-"stock": 50
-},
-{
-"id": "p4",
-"name": "Toor Dal (Splits)",
-"category": "Cereals and pulses",
-"weight": "1 kg",
-"mrp": 150,
-"sellingPrice": 140,
-"gst": 0,
-"stock": 30
-},
-{
-"id": "p5",
-"name": "Surf Excel Detergent Powder",
-"category": "Household items",
-"weight": "1 kg",
-"mrp": 140,
-"sellingPrice": 130,
-"gst": 18,
-"stock": 20
-}
-]</pre>
+  const STORE_WHATSAPP = "917780727874";
+  const STORE_UPI = "7780727874-3@ybl";
+  const SYNC_CHANNEL = new BroadcastChannel("srr_kiranam_orders");
 
-        let cart = {};
-        let orders = JSON.parse(localStorage.getItem('srr_orders')) || [];
+  const PRODUCTS = [
+    { id: "P01", te: "సోనా మసూరి బియ్యం", en: "Sona Masoori Rice", unit: "25 kg", price: 1350 },
+    { id: "P02", te: "సన్‌ఫ్లవర్ వంట నూనె", en: "Sunflower Oil", unit: "1 L", price: 138 },
+    { id: "P03", te: "కందిపప్పు", en: "Toor Dal", unit: "1 kg", price: 155 },
+    { id: "P04", te: "చక్కెర", en: "Sugar", unit: "1 kg", price: 44 },
+    { id: "P05", te: "గోధుమ పిండి (ఆటా)", en: "Wheat Atta", unit: "5 kg", price: 235 },
+    { id: "P06", te: "టీ పొడి", en: "Tea Powder", unit: "500 g", price: 210 },
+    { id: "P07", te: "ఉప్పు", en: "Iodized Salt", unit: "1 kg", price: 26 },
+    { id: "P08", te: "పాలు (ప్యాకెట్)", en: "Milk Packet", unit: "500 ml", price: 30 }
+  ];
 
-        const productGrid = document.getElementById('productGrid');
-        const searchInput = document.getElementById('searchInput');
-        const customerView = document.getElementById('customerView');
-        const posView = document.getElementById('posView');
-        const cartBar = document.getElementById('cartBar');
-        const cartCount = document.getElementById('cartCount');
-        const cartTotal = document.getElementById('cartTotal');
-        const ordersList = document.getElementById('ordersList');
-        const todayOrdersCount = document.getElementById('todayOrdersCount');
-        const todaySalesAmount = document.getElementById('todaySalesAmount');
+  const cart = {};
 
-        function renderProducts(filter = '', category = 'అన్నీ') {
-            productGrid.innerHTML = '';
-            const filtered = products.filter(p => {
-                const matchesSearch = p.name.toLowerCase().includes(filter.toLowerCase());
-                const matchesCat = category === 'అన్నీ' || p.category === category;
-                return matchesSearch && matchesCat;
-            });
+  window.renderProducts = function () {
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+    PRODUCTS.filter(p =&gt; p.te.toLowerCase().includes(q) || p.en.toLowerCase().includes(q)).forEach(p =&gt; {
+      const qty = cart[p.id] || 0;
+      const card = document.createElement("div");
+      card.className = "item";
+      card.innerHTML = `
+        &lt;div&gt;
+          &lt;h3&gt;${p.te}&lt;/h3&gt;
+          &lt;div class="unit"&gt;${p.en} • ${p.unit}&lt;/div&gt;
+          &lt;div class="price"&gt;₹${p.price}&lt;/div&gt;
+        &lt;/div&gt;
+        ${qty === 0
+          ? `&lt;button class="btn-add" onclick="updateQty('${p.id}', 1)"&gt;+ జతచేయండి&lt;/button&gt;`
+          : `&lt;div class="qty-row"&gt;
+              &lt;button class="btn-qty" onclick="updateQty('${p.id}', -1)"&gt;-&lt;/button&gt;
+              &lt;strong&gt;${qty}&lt;/strong&gt;
+              &lt;button class="btn-qty" onclick="updateQty('${p.id}', 1)"&gt;+&lt;/button&gt;
+            &lt;/div&gt;`}`;
+      grid.appendChild(card);
+    });
+    updateCartBar();
+  };
 
-            filtered.forEach(p => {
-                const qty = cart[p.id] || 0;
-                const card = document.createElement('div');
-                card.className = 'border rounded-lg p-3 flex flex-col justify-between bg-white shadow-sm';
-                card.innerHTML = `
-                    <div>
-                        <img src="${p.image}" alt="${p.name}" class="w-full h-28 object-cover rounded mb-2">
-                        <h3 class="font-medium text-sm text-gray-800">${p.name}</h3>
-                        <p class="text-emerald-700 font-bold text-sm mt-1">₹${p.price}</p>
-                    </div>
-                    <div class="mt-3 flex items-center justify-between">
-                        ${qty === 0 ? 
-                            `<button onclick="addToCart(${p.id})" class="w-full bg-emerald-700 text-white py-1 rounded text-xs font-semibold">జతచేయండి</button>` :
-                            `<div class="flex items-center justify-between w-full border border-emerald-600 rounded bg-emerald-50">
-                                <button onclick="updateQty(${p.id}, -1)" class="px-2 py-1 text-emerald-700 font-bold">-</button>
-                                <span class="font-bold text-sm px-2">${qty}</span>
-                                <button onclick="updateQty(${p.id}, 1)" class="px-2 py-1 text-emerald-700 font-bold">+</button>
-                            </div>`
-                        }
-                    </div>
-                `;
-                productGrid.appendChild(card);
-            });
-        }
+  window.updateQty = function (id, delta) {
+    cart[id] = Math.max(0, (cart[id] || 0) + delta);
+    if (cart[id] === 0) delete cart[id];
+    renderProducts();
+  };
 
-        window.addToCart = function(id) {
-            cart[id] = 1;
-            updateCartUI();
-            renderProducts(searchInput.value, document.querySelector('.category-btn.bg-emerald-700').dataset.category);
-        };
+  function updateCartBar() {
+    let count = 0, total = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const p = PRODUCTS.find(x =&gt; x.id === id);
+      if (p) { count += qty; total += p.price * qty; }
+    }
+    document.getElementById("cartSummary").textContent = `కార్ట్: ${count} ఐటమ్స్ • ₹${total}`;
+  }
 
-        window.updateQty = function(id, delta) {
-            cart[id] = (cart[id] || 0) + delta;
-            if (cart[id] <= 0) delete cart[id];
-            updateCartUI();
-            renderProducts(searchInput.value, document.querySelector('.category-btn.bg-emerald-700').dataset.category);
-        };
+  window.toggleAddress = function () {
+    const mode = document.getElementById("deliveryMode").value;
+    document.getElementById("custAddress").style.display = mode === "HOME_DELIVERY" ? "block" : "none";
+  };
 
-        function updateCartUI() {
-            let count = 0;
-            let total = 0;
-            for (const id in cart) {
-                const p = products.find(prod => prod.id == id);
-                if (p) {
-                    count += cart[id];
-                    total += p.price * cart[id];
-                }
-            }
-            cartCount.innerText = `${count} వస్తువులు ఎంచుకున్నారు`;
-            cartTotal.innerText = `మొత్తం: ₹${total}`;
-        }
+  function saveOrderLocally(order) {
+    const list = JSON.parse(localStorage.getItem("srr_orders_v1") || "[]");
+    list.unshift(order);
+    localStorage.setItem("srr_orders_v1", JSON.stringify(list));
+    SYNC_CHANNEL.postMessage({ type: "NEW_ORDER", order });
+  }
 
-        document.getElementById('viewCartBtn').addEventListener('click', () => {
-            if (Object.keys(cart).length === 0) {
-                alert('దయచేసి ముందుగా వస్తువులను ఎంచుకోండి.');
-                return;
-            }
+  window.placeOrder = async function () {
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const mode = document.getElementById("deliveryMode").value;
+    const address = document.getElementById("custAddress").value.trim();
+    const payMethod = document.getElementById("payMethod").value;
 
-            let orderText = "హలో SRR కిరాణా, నా ఆర్డర్ వివరాలు:\n\n";
-            let total = 0;
-            for (const id in cart) {
-                const p = products.find(prod => prod.id == id);
-                if (p) {
-                    orderText += `- ${p.name} (x${cart[id]}): ₹${p.price * cart[id]}\n`;
-                    total += p.price * cart[id];
-                }
-            }
-            orderText += `\nమొత్తం బిల్లు: ₹${total}\n\nదయచేసి డెలివరీ చేయగలరు.`;
+    const items = Object.entries(cart).map(([id, qty]) =&gt; {
+      const p = PRODUCTS.find(x =&gt; x.id === id);
+      return { id, name: p.te, unit: p.unit, qty, price: p.price, subtotal: p.price * qty };
+    });
 
-            const newOrder = {
-                id: 'ORD-' + Date.now(),
-                items: { ...cart },
-                total: total,
-                time: new Date().toLocaleTimeString('te-IN', { hour: '2-digit', minute: '2-digit' }),
-                status: 'కొత్తది'
-            };
-            orders.unshift(newOrder);
-            localStorage.setItem('srr_orders', JSON.stringify(orders));
+    if (!name || !phone || items.length === 0) {
+      alert("దయచేసి పేరు, మొబైల్ నంబర్ మరియు కనీసం ఒక సరుకు ఎంచుకోండి.");
+      return;
+    }
 
-            cart = {};
-            updateCartUI();
-            renderProducts();
-            renderOrders();
+    const total = items.reduce((s, x) =&gt; s + x.subtotal, 0);
+    const orderId = "SRR-" + Date.now().toString().slice(-6);
+    const orderPayload = {
+      orderId,
+      customerName: name,
+      customerPhone: phone,
+      deliveryMode: mode,
+      address: mode === "HOME_DELIVERY" ? address : "Store Pickup",
+      paymentMethod: payMethod,
+      upiId: STORE_UPI,
+      items,
+      total,
+      status: "NEW",
+      alarmAck: false,
+      createdAt: Date.now()
+    };
 
-            const phone = "917780727874";
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(orderText)}`, '_blank');
-        });
+    // A. Firebase Realtime DB పుష్ (క్రాస్-డివైస్ రియల్-టైమ్ అలారం కోసం)
+    if (db) {
+      const newRef = push(ref(db, "orders"));
+      await set(newRef, orderPayload);
+      listenOrderStatus(newRef.key, orderPayload);
+    }
 
-        searchInput.addEventListener('input', (e) => {
-            const activeCat = document.querySelector('.category-btn.bg-emerald-700').dataset.category;
-            renderProducts(e.target.value, activeCat);
-        });
+    // B. Same-device / Fallback Sync (LocalStorage + BroadcastChannel)
+    saveOrderLocally(orderPayload);
 
-        document.querySelectorAll('.category-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.category-btn').forEach(b => {
-                    b.classList.remove('bg-emerald-700', 'text-white');
-                    b.classList.add('bg-gray-200', 'text-gray-700');
-                });
-                btn.classList.add('bg-emerald-700', 'text-white');
-                btn.classList.remove('bg-gray-200', 'text-gray-700');
-                renderProducts(searchInput.value, btn.dataset.category);
-            });
-        });
+    const banner = document.getElementById("orderStatus");
+    banner.style.display = "block";
+    banner.innerHTML = `✅ ఆర్డర్ &lt;strong&gt;${orderId}&lt;/strong&gt; నమోదైంది! స్టోర్ కౌంటర్‌లో అలారం మోగుతోంది. మొత్తం: &lt;strong&gt;₹${total}&lt;/strong&gt;`;
 
-        // Triple Tap PIN protection for Shopkeeper View
-        const shopTitle = document.getElementById('shopTitle');
-        let tapCount = 0;
+    // C. UPI చెల్లింపు లేదా WhatsApp నిర్ధారణ
+    if (payMethod === "UPI") {
+      const upiLink = `upi://pay?pa=${STORE_UPI}&amp;pn=SRR%20KIRANAM&amp;am=${total}&amp;cu=INR&amp;tn=${orderId}`;
+      banner.innerHTML += `&lt;br&gt;&lt;a href="${upiLink}" style="display:inline-block;margin-top:8px;background:#1b5e20;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;"&gt;UPI యాప్‌లో ₹${total} చెల్లించండి&lt;/a&gt;`;
+    }
 
-        shopTitle.addEventListener('click', () => {
-            tapCount++;
-            if (tapCount === 3) {
-                tapCount = 0;
-                const pin = prompt("దయచేసి షాప్‌కీపర్ PIN ఎంటర్ చేయండి (డిఫాల్ట్: 1234):");
-                if (pin === "1234") {
-                    if (posView.classList.contains('hidden')) {
-                        customerView.classList.add('hidden');
-                        cartBar.classList.add('hidden');
-                        posView.classList.remove('hidden');
-                        renderOrders();
-                    } else {
-                        customerView.classList.remove('hidden');
-                        cartBar.classList.remove('hidden');
-                        posView.classList.add('hidden');
-                    }
-                } else {
-                    alert("తప్పు PIN!");
-                }
-            } else {
-                setTimeout(() => { tapCount = 0; }, 3000);
-            }
-        });
+    const summaryLines = items.map(i =&gt; `• ${i.name} (${i.unit}) x${i.qty} = ₹${i.subtotal}`).join("%0A");
+    const waText = `*SRR కిరాణా కొత్త ఆర్డర్ (${orderId})*%0Aపేరు: ${name} (${phone})%0Aవిధానం: ${mode}%0A${summaryLines}%0A*మొత్తం: ₹${total}* (${payMethod})`;
+    banner.innerHTML += `&lt;br&gt;&lt;a target="_blank" href="https://wa.me/${STORE_WHATSAPP}?text=${waText}" style="display:inline-block;margin-top:8px;color:#065f46;font-weight:700;"&gt;WhatsApp లో కూడా పంపండి →&lt;/a&gt;`;
+  };
 
-        function renderOrders() {
-            ordersList.innerHTML = '';
-            let totalSales = 0;
-            orders.forEach(o => {
-                totalSales += o.total;
-                const orderDiv = document.createElement('div');
-                orderDiv.className = 'bg-white p-3 rounded-lg border shadow-sm';
-                orderDiv.innerHTML = `
-                    <div class="flex justify-between items-center border-b pb-2 mb-2">
-                        <span class="font-bold text-sm text-emerald-800">${o.id}</span>
-                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">${o.status}</span>
-                    </div>
-                    <div class="text-xs text-gray-600 mb-2">సమయం: ${o.time}</div>
-                    <div class="flex justify-between font-bold text-sm">
-                        <span>మొత్తం</span>
-                        <span>₹${o.total}</span>
-                    </div>
-                `;
-                ordersList.appendChild(orderDiv);
-            });
-            todayOrdersCount.innerText = orders.length;
-            todaySalesAmount.innerText = `₹${totalSales}`;
-        }
+  function listenOrderStatus(firebaseKey, order) {
+    onValue(ref(db, `orders/${firebaseKey}/status`), (snap) =&gt; {
+      const st = snap.val();
+      if (!st) return;
+      const map = { ACCEPTED: "స్టోర్ అంగీకరించింది", PACKING: "ప్యాకింగ్ జరుగుతోంది", OUT_FOR_DELIVERY: "డెలివరీకి బయలుదేరింది", DELIVERED: "డెలివరీ పూర్తయింది" };
+      if (map[st]) {
+        document.getElementById("orderStatus").innerHTML = `🔔 ఆర్డర్ &lt;strong&gt;${order.orderId}&lt;/strong&gt; తాజా స్థితి: &lt;strong&gt;${map[st]}&lt;/strong&gt;`;
+      }
+    });
+  }
 
-        renderProducts();
-    </script>
-</body>
-</html>
+  renderProducts();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
