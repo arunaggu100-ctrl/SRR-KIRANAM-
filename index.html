@@ -11,47 +11,44 @@
       --bg: #f8fafc;
       --text: #1f2937;
     }
+    * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; }
-    header { background: var(--primary); color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
-    .nav-buttons { display: flex; gap: 10px; }
-    .nav-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    header { background: var(--primary); color: #fff; padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .nav-buttons { display: flex; gap: 8px; }
+    .nav-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: #fff; color: var(--primary); }
-    .lang-btn { background: #fff; color: var(--primary); border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; }
-    
-    .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+    .lang-btn { background: #fff; color: var(--primary); border: none; padding: 8px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
     .view-section { display: none; }
     .view-section.active { display: block; }
-
-    /* Product Grid */
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 30px; }
-    .product-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .product-image { width: 100%; height: 160px; object-fit: contain; margin-bottom: 12px; border-radius: 6px; background: #fdfdfd; }
-    .product-name { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .product-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .product-name { font-weight: 700; margin-bottom: 4px; font-size: 1rem; }
     .product-price { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
     .btn:hover { background: #154d1a; }
-    
-    /* Cart */
-    .cart-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 30px; }
-    .checkout-form { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+    .btn-order { background: var(--accent); font-size: 1rem; padding: 12px; margin-top: 8px; }
+    .cart-section { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 30px; }
+    .checkout-form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group label { font-weight: 600; font-size: 0.9rem; }
-    .form-group input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+    .form-group input, .form-group select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; background: #fff; }
     .error-msg { color: #dc2626; font-size: 0.85rem; display: none; }
-
-    /* POS Section */
-    .pos-login { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 40px; text-align: center; max-width: 400px; margin: 40px auto; }
-    .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .order-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.05); border-left: 5px solid var(--accent); }
-    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
-    .order-id { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
-    .order-meta { font-size: .85rem; color: #64748b; margin-bottom: 8px; }
-    .items-list { margin: 12px 0; padding: 0; list-style: none; font-size: .9rem; }
+    .status-banner { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; background: #ecfdf5; border: 1px solid #10b981; color: #065f46; line-height: 1.5; }
+    .status-banner.error { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .upi-btn { display: inline-block; margin-top: 8px; background: #1b5e20; color: #fff; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-weight: 700; }
+    .wa-btn { display: inline-block; margin-top: 8px; margin-left: 8px; background: #16a34a; color: #fff; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-weight: 700; }
+    .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .order-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; border-left: 5px solid var(--accent); }
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+    .order-id { font-weight: 700; color: var(--primary); }
+    .order-meta { font-size: 0.88rem; color: #475569; margin-bottom: 8px; line-height: 1.4; }
+    .items-list { margin: 10px 0; padding: 0; list-style: none; font-size: 0.9rem; }
     .items-list li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #f1f5f9; }
-    .order-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 12px; font-weight: 700; }
-    .order-total { font-size: 1.1rem; color: var(--primary); }
-    .no-orders { text-align: center; color: #64748b; margin-top: 50px; font-size: 1.1rem; }
-    .status-badge { background: #10b981; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: .85rem; font-weight: 700; }
+    .order-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 10px; font-weight: 700; }
+    .no-orders { text-align: center; color: #64748b; padding: 30px; background: #fff; border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -59,7 +56,7 @@
 <header>
   <div>
     <h1 id="storeTitle">SRR కిరాణా & జనరల్ స్టోర్</h1>
-    <p id="storeSubtitle">తాజా సరకులు మీ ఇంటి వద్దకే</p>
+    <p id="storeSubtitle">తాజా సరకులు మీ ఇంటి వద్దకే • UPI: 7780727874-3@ybl</p>
   </div>
   <div class="nav-buttons">
     <button class="nav-btn active" onclick="switchView('customer')" id="btnCust">కస్టమర్ వ్యూ</button>
@@ -69,73 +66,64 @@
 </header>
 
 <div class="container">
-  
-  <!-- ==================== కస్టమర్ వ్యూ ==================== -->
   <div id="customerView" class="view-section active">
-    <!-- ఉత్పత్తుల జాబితా -->
-    <div class="products-grid" id="productsGrid"></div>
-
-    <!-- కార్ట్ మరియు చెక్అవుట్ -->
+    <div id="productsGrid" class="products-grid"></div>
     <div class="cart-section">
       <h2 id="cartTitle">మీ కార్ట్ (0 ఐటమ్స్)</h2>
       <div id="cartItems"></div>
-      <p><strong>మొత్తం:</strong> ₹<span id="cartTotal">0</span></p>
-
+      <div style="font-weight:700; font-size:1.15rem; margin-top:10px; color:var(--primary);">
+        <span id="totalLabel">మొత్తం:</span> ₹<span id="cartTotal">0</span>
+      </div>
       <div class="checkout-form">
         <div class="form-group">
           <label id="nameLabel" for="customerName">కస్టమర్ పేరు *</label>
-          <input type="text" id="customerName" placeholder="మీ పేరు నమోదు చేయండి">
+          <input type="text" id="customerName" placeholder="మీ పేరు నమోదు చేయండి" />
         </div>
         <div class="form-group">
           <label id="phoneLabel" for="customerPhone">మొబైల్ నంబర్ *</label>
-          <input type="tel" id="customerPhone" placeholder="10 అంకెల మొబైల్ నంబర్">
+          <input type="tel" id="customerPhone" placeholder="10 అంకెల మొబైల్ నంబర్" />
           <span id="phoneError" class="error-msg">దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.</span>
         </div>
         <div class="form-group">
+          <label id="deliveryLabel" for="deliveryMode">డెలివరీ విధానం *</label>
+          <select id="deliveryMode" onchange="toggleAddressField()">
+            <option value="HOME_DELIVERY">హోమ్ డెలివరీ (Home Delivery)</option>
+            <option value="STORE_PICKUP">స్టోర్ పికప్ (Store Pickup)</option>
+          </select>
+        </div>
+        <div class="form-group" id="addressGroup">
           <label id="addressLabel" for="customerAddress">చిరునామా (హోం డెలివరీ అయితే) *</label>
-          <input type="text" id="customerAddress" placeholder="మీ పూర్తి చిరునామా">
+          <input type="text" id="customerAddress" placeholder="ఇంటి నంబర్, కాలనీ, నస్పూర్" />
           <span id="addressError" class="error-msg">దయచేసి చిరునామా నమోదు చేయండి.</span>
         </div>
-        <button class="btn" onclick="placeOrder()" id="orderBtn">ఆర్డర్ పంపండి (POS అలర్ట్)</button>
+        <div class="form-group">
+          <label id="paymentLabel" for="paymentMode">చెల్లింపు విధానం (Payment Mode) *</label>
+          <select id="paymentMode">
+            <option value="UPI">UPI చెల్లింపు (7780727874-3@ybl)</option>
+            <option value="COD">డెలివరీ సమయంలో నగదు (Cash on Delivery)</option>
+          </select>
+        </div>
+        <button class="btn btn-order" id="orderBtn" onclick="placeOrder()">ఆర్డర్ పంపండి (POS అలర్ట్)</button>
+        <div id="orderStatus" class="status-banner"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== POS వ్యూ ==================== -->
   <div id="posView" class="view-section">
-    <!-- పాస్‌వర్డ్ స్క్రీన్ -->
-    <div id="posLoginScreen" class="pos-login">
-      <h3>POS లాగిన్</h3>
-      <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">ఆర్డర్లను చూడటానికి పాస్‌వర్డ్ ఎంటర్ చేయండి.</p>
-      <div class="form-group" style="margin-bottom: 15px;">
-        <input type="password" id="posPassword" placeholder="పాస్‌వర్డ్" style="width: 100%; box-sizing: border-box;">
-      </div>
-      <button class="btn" onclick="verifyPos()">లాగిన్</button>
-      <p id="posAuthError" style="color: #dc2626; font-size: 0.85rem; margin-top: 10px; display: none;">తప్పు పాస్‌వర్డ్.</p>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2>POS కౌంటర్ — వచ్చిన ఆర్డర్లు</h2>
+      <button class="btn" style="width:auto;" onclick="renderPosOrders()">రిఫ్రెష్</button>
     </div>
-
-    <!-- ఆర్డర్ల డ్యాష్‌బోర్డ్ (Login అయ్యాక కనిపిస్తుంది) -->
-    <div id="posDashboardScreen" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h2>లైవ్ ఆర్డర్లు</h2>
-        <div class="status-badge">● లైన్ కనెక్టైంది</div>
-      </div>
-      <div id="ordersContainer" class="orders-grid">
-        <div class="no-orders">సేకరణలో కొత్త ఆర్డర్లు లేవు. కస్టమర్ ఆర్డర్ చేయగానే ఇక్కడ కనిపిస్తాయి.</div>
-      </div>
-    </div>
+    <div id="ordersContainer" class="orders-grid"></div>
   </div>
-
 </div>
-
-<!-- అలర్ట్ శబ్దం కోసం (Audio Alert) -->
-<audio id="alertSound" preload="auto">
-  <source src="https://assets.mixkit.co/sfx/preview/mixkit-facility-alarm-sound-999.mp3" type="audio/mpeg">
-</audio>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const STORE_UPI = "7780727874-3@ybl";
+  const STORE_WHATSAPP = "917780727874";
 
   const firebaseConfig = {
     apiKey: "YOUR_FIREBASE_API_KEY",
@@ -144,69 +132,37 @@
     projectId: "YOUR_PROJECT"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+  let db = null;
+  try {
+    if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_") && !firebaseConfig.databaseURL.includes("YOUR_PROJECT")) {
+      db = getDatabase(initializeApp(firebaseConfig));
+    }
+  } catch (e) {
+    console.warn("Local fallback mode:", e);
+  }
 
-  // ఉత్పత్తుల డేటా
+  let currentLang = "te";
+  let cart = [];
+
   const products = [
-    { id: 1, name: "ఆశీర్వాద్ గోధుమ పిండి (5kg)", nameEn: "Aashirvaad Atta (5kg)", price: 240, image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=500&q=80" },
-    { id: 2, name: "ఇండియా గేట్ బాస్మీతి బియ్యం (1kg)", nameEn: "India Gate Basmati Rice (1kg)", price: 150, image: "https://images.unsplash.com/photo-1586201375571-551659dd67f8?auto=format&fit=crop&w=500&q=80" },
-    { id: 3, name: "సఫోలా గోల్డ్ ఆయిల్ (1L)", nameEn: "Saffola Gold Oil (1L)", price: 160, image: "https://images.unsplash.com/photo-1574787261483-ce63cee2567c?auto=format&fit=crop&w=500&q=80" },
-    { id: 4, name: "టాటా ఉప్పు (1kg)", nameEn: "Tata Salt (1kg)", price: 28, image: "https://images.unsplash.com/photo-1588647313098-de882b45e998?auto=format&fit=crop&w=500&q=80" },
-    { id: 5, name: "ఎం.టి.ఆర్ కారం పొడి (200g)", nameEn: "MTR Chili Powder (200g)", price: 95, image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80" }
+    { id: 1, name: "ఆశీర్వాద్ గోధుమ పిండి (5kg)", nameEn: "Aashirvaad Atta (5kg)", price: 240 },
+    { id: 2, name: "ఇండియా గేట్ బాస్మీతి బియ్యం (1kg)", nameEn: "India Gate Basmati Rice (1kg)", price: 150 },
+    { id: 3, name: "సోనా మసూరి బియ్యం (25kg)", nameEn: "Sona Masoori Rice (25kg)", price: 1350 },
+    { id: 4, name: "సన్ఫ్లవర్ వంట నూనె (1L)", nameEn: "Sunflower Cooking Oil (1L)", price: 138 },
+    { id: 5, name: "కందిపప్పు (1kg)", nameEn: "Toor Dal (1kg)", price: 155 },
+    { id: 6, name: "చక్కెర (1kg)", nameEn: "Sugar (1kg)", price: 44 }
   ];
 
-  let cart = [];
-  let currentLang = 'te';
-  let isPosAuthenticated = false;
-
-  // వ్యూ స్విచింగ్ (Customer vs POS)
-  window.switchView = function(view) {
-    document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
-    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-
-    if (view === 'pos') {
-      document.getElementById("posView").classList.add("active");
-      document.getElementById("btnPos").classList.add("active");
-      if (isPosAuthenticated) {
-        document.getElementById("posLoginScreen").style.display = "none";
-        document.getElementById("posDashboardScreen").style.display = "block";
-      } else {
-        document.getElementById("posLoginScreen").style.display = "block";
-        document.getElementById("posDashboardScreen").style.display = "none";
-      }
-    } else {
-      document.getElementById("customerView").classList.add("active");
-      document.getElementById("btnCust").classList.add("active");
-    }
-  };
-
-  // POS పాస్‌వర్డ్ వెరిఫికేషన్
-  window.verifyPos = function() {
-    const pwd = document.getElementById("posPassword").value;
-    if (pwd === "admin123") {
-      isPosAuthenticated = true;
-      document.getElementById("posLoginScreen").style.display = "none";
-      document.getElementById("posDashboardScreen").style.display = "block";
-      document.getElementById("posAuthError").style.display = "none";
-      startOrderListener();
-    } else {
-      document.getElementById("posAuthError").style.display = "block";
-    }
-  };
-
-  // కస్టమర్ వ్యూ - ప్రొడక్ట్స్ రెండరింగ్
   function renderProducts() {
     const grid = document.getElementById("productsGrid");
     grid.innerHTML = products.map(p => `
       <div class="product-card">
         <div>
-          <img src="${p.image}" alt="${currentLang === 'te' ? p.name : p.nameEn}" class="product-image">
-          <div class="product-name">${currentLang === 'te' ? p.name : p.nameEn}</div>
+          <div class="product-name">${currentLang === "te" ? p.name : p.nameEn}</div>
           <div class="product-price">₹${p.price}</div>
         </div>
-        <button class="btn" style="margin-top: 15px;" onclick="addToCart(${p.id})">
-          ${currentLang === 'te' ? '+ జతచేయండి' : '+ Add to Cart'}
+        <button class="btn" style="margin-top: 12px;" onclick="addToCart(${p.id})">
+          ${currentLang === "te" ? "+ జతచేయండి" : "+ Add to Cart"}
         </button>
       </div>
     `).join("");
@@ -214,12 +170,10 @@
 
   window.addToCart = function(id) {
     const product = products.find(p => p.id === id);
+    if (!product) return;
     const existing = cart.find(item => item.id === id);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({ ...product, qty: 1 });
-    }
+    if (existing) existing.qty += 1;
+    else cart.push({ ...product, qty: 1 });
     updateCart();
   };
 
@@ -235,168 +189,173 @@
       total += item.price * item.qty;
       container.innerHTML += `
         <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>${currentLang === 'te' ? item.name : item.nameEn} × ${item.qty}</span>
+          <span>${currentLang === "te" ? item.name : item.nameEn} × ${item.qty}</span>
           <span>₹${item.price * item.qty}</span>
         </div>
       `;
     });
 
     totalEl.innerText = total;
-    titleEl.innerText = currentLang === 'te' 
+    titleEl.innerText = currentLang === "te" 
       ? `మీ కార్ట్ (${cart.length} ఐటమ్స్)` 
       : `Your Cart (${cart.length} items)`;
   }
 
-  window.placeOrder = function() {
+  window.toggleAddressField = function() {
+    const mode = document.getElementById("deliveryMode").value;
+    document.getElementById("addressGroup").style.display = mode === "HOME_DELIVERY" ? "flex" : "none";
+  };
+
+  function saveLocalOrder(order) {
+    const existing = JSON.parse(localStorage.getItem("srr_orders") || "[]");
+    existing.unshift(order);
+    localStorage.setItem("srr_orders", JSON.stringify(existing));
+  }
+
+  function showBanner(msg, isError = false, upiUrl = "", waUrl = "", total = 0) {
+    const banner = document.getElementById("orderStatus");
+    banner.className = isError ? "status-banner error" : "status-banner";
+    let linksHtml = "";
+    if (upiUrl) linksHtml += `<br><a class="upi-btn" href="${upiUrl}">UPI యాప్లో ₹${total} చెల్లించండి</a>`;
+    if (waUrl) linksHtml += `<a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">WhatsApp లో పంపండి</a>`;
+    banner.innerHTML = `<div>${msg}${linksHtml}</div>`;
+    banner.style.display = "block";
+  }
+
+  window.placeOrder = async function() {
     const name = document.getElementById("customerName").value.trim();
     const phone = document.getElementById("customerPhone").value.trim();
+    const deliveryMode = document.getElementById("deliveryMode").value;
     const address = document.getElementById("customerAddress").value.trim();
+    const paymentMode = document.getElementById("paymentMode").value;
 
-    const phoneError = document.getElementById("phoneError");
-    const addressError = document.getElementById("addressError");
+    document.getElementById("phoneError").style.display = "none";
+    document.getElementById("addressError").style.display = "none";
 
-    phoneError.style.display = "none";
-    addressError.style.display = "none";
-
-    if (!name || phone.length !== 10 || !/^\d{10}$/.test(phone)) {
-      phoneError.style.display = "block";
+    if (!name || !/^\d{10}$/.test(phone)) {
+      document.getElementById("phoneError").style.display = "block";
       return;
     }
 
-    if (!address) {
-      addressError.style.display = "block";
+    if (deliveryMode === "HOME_DELIVERY" && !address) {
+      document.getElementById("addressError").style.display = "block";
       return;
     }
 
     if (cart.length === 0) {
-      alert("కార్ట్‌లో కనీసం ఒక ఐటమ్‌ను జోడించండి.");
+      showBanner("కార్ట్లో కనీసం ఒక ఐటమ్ను జోడించండి.", true);
       return;
     }
 
+    const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
     const orderData = {
       orderId: "SRR-" + Math.floor(100000 + Math.random() * 900000),
       customerName: name,
       customerPhone: phone,
-      address: address,
+      deliveryMode,
+      address: deliveryMode === "HOME_DELIVERY" ? address : "Store Pickup",
+      paymentMode,
+      upiId: STORE_UPI,
       items: cart.map(item => ({
-        name: currentLang === 'te' ? item.name : item.nameEn,
+        name: currentLang === "te" ? item.name : item.nameEn,
         qty: item.qty,
         subtotal: item.price * item.qty
       })),
-      total: cart.reduce((sum, i) => sum + (i.price * i.qty), 0),
+      total,
       status: "NEW",
       createdAt: Date.now()
     };
 
-    push(ref(db, "orders"), orderData)
-      .then(() => {
-        alert("ఆర్డర్ విజయవంతంగా పంపబడింది!");
-        cart = [];
-        updateCart();
-        document.getElementById("customerName").value = "";
-        document.getElementById("customerPhone").value = "";
-        document.getElementById("customerAddress").value = "";
-      })
-      .catch((error) => {
-        console.error("ఆర్డర్ పంపడంలో సమస్య:", error);
-        alert("ఆర్డర్ పంపడం సాధ్యపడలేదు, దయచేసి మళ్ళీ ప్రయత్నించండి.");
-      });
+    if (db) {
+      try {
+        await push(ref(db, "orders"), orderData);
+      } catch (err) {
+        console.warn("Firebase push failed:", err);
+      }
+    }
+
+    saveLocalOrder(orderData);
+
+    const upiUrl = paymentMode === "UPI" 
+      ? `upi://pay?pa=${encodeURIComponent(STORE_UPI)}&pn=${encodeURIComponent("SRR KIRANAM")}&am=${total}&cu=INR&tn=${encodeURIComponent(orderData.orderId)}` 
+      : "";
+
+    const waText = `SRR కిరాణా కొత్త ఆర్డర్ (${orderData.orderId})\nపేరు: ${name} (${phone})\nచెల్లింపు: ${paymentMode}\nమొత్తం: ₹${total}`;
+    const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+
+    showBanner(
+      `✅ ఆర్డర్ ${orderData.orderId} విజయవంతంగా నమోదైంది! (చెల్లింపు: ${paymentMode}, మొత్తం: ₹${total})`, 
+      false, 
+      upiUrl, 
+      waUrl, 
+      total
+    );
+
+    cart = [];
+    updateCart();
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+    renderPosOrders();
   };
 
-  // POS - ఆర్డర్లను రియల్ టైమ్‌లో చూపించడం
-  function startOrderListener() {
+  window.switchView = function(view) {
+    document.getElementById("customerView").classList.toggle("active", view === "customer");
+    document.getElementById("posView").classList.toggle("active", view === "pos");
+    document.getElementById("btnCust").classList.toggle("active", view === "customer");
+    document.getElementById("btnPos").classList.toggle("active", view === "pos");
+    if (view === "pos") renderPosOrders();
+  };
+
+  window.renderPosOrders = function() {
     const container = document.getElementById("ordersContainer");
-    const audio = document.getElementById("alertSound");
+    const orders = JSON.parse(localStorage.getItem("srr_orders") || "[]");
 
-    onValue(ref(db, "orders"), (snapshot) => {
-      const data = snapshot.val();
-      container.innerHTML = "";
+    if (!orders.length) {
+      container.innerHTML = '<div class="no-orders">ప్రస్తుతం పెండింగ్ ఆర్డర్లు లేవు.</div>';
+      return;
+    }
 
-      if (!data) {
-        container.innerHTML = '<div class="no-orders">సేకరణలో కొత్త ఆర్డర్లు లేవు.</div>';
-        return;
-      }
-
-      const orders = Object.values(data)
-        .filter(o => o.status === "NEW")
-        .sort((a, b) => b.createdAt - a.createdAt);
-
-      if (orders.length === 0) {
-        container.innerHTML = '<div class="no-orders">ప్రస్తుతం పెండింగ్ ఆర్డర్లు లేవు.</div>';
-        return;
-      }
-
-      try { audio.play().catch(() => {}); } catch(e) {}
-
-      orders.forEach(order => {
-        const card = document.createElement("div");
-        card.className = "order-card";
-
-        const itemsHtml = (order.items || []).map(i => `
-          <li>
-            <span>${i.name} × ${i.qty}</span>
-            <span>₹${i.subtotal}</span>
-          </li>
-        `).join("");
-
-        card.innerHTML = `
-          <div class="order-header">
-            <span class="order-id">${order.orderId}</span>
-            <span>🏠 హోమ్ డెలివరీ</span>
-          </div>
-          <div class="order-meta">
-            <strong>కస్టమర్:</strong> ${order.customerName} (${order.customerPhone})<br>
-            <strong>చిరునామా:</strong> ${order.address}
-          </div>
-          <ul class="items-list">
-            ${itemsHtml}
-          </ul>
-          <div class="order-footer">
-            <span>మొత్తం:</span>
-            <span class="order-total">₹${order.total}</span>
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
-    });
-  }
+    container.innerHTML = orders.map(order => `
+      <div class="order-card">
+        <div class="order-header">
+          <span class="order-id">${order.orderId}</span>
+          <span>${order.paymentMode || "COD"} • ${order.deliveryMode === "STORE_PICKUP" ? "స్టోర్ పికప్" : "హోమ్ డెలివరీ"}</span>
+        </div>
+        <div class="order-meta">
+          <strong>కస్టమర్:</strong> ${order.customerName} (${order.customerPhone})<br>
+          <strong>చిరునామా:</strong> ${order.address}
+        </div>
+        <ul class="items-list">
+          ${(order.items || []).map(i => `<li><span>${i.name} × ${i.qty}</span><span>₹${i.subtotal}</span></li>`).join("")}
+        </ul>
+        <div class="order-footer">
+          <span>మొత్తం:</span>
+          <span>₹${order.total}</span>
+        </div>
+      </div>
+    `).join("");
+  };
 
   window.toggleLanguage = function() {
-    currentLang = currentLang === 'te' ? 'en' : 'te';
-    const langBtn = document.getElementById("langBtn");
-    
-    if (currentLang === 'en') {
-      document.getElementById("storeTitle").innerText = "SRR Kiranam & General Store";
-      document.getElementById("storeSubtitle").innerText = "Fresh groceries delivered to your door";
-      langBtn.innerText = "తెలుగులో చూడండి";
-      document.getElementById("btnCust").innerText = "Customer View";
-      document.getElementById("btnPos").innerText = "POS View 🔒";
-      document.getElementById("nameLabel").innerText = "Customer Name *";
-      document.getElementById("phoneLabel").innerText = "Mobile Number *";
-      document.getElementById("addressLabel").innerText = "Address (for home delivery) *";
-      document.getElementById("orderBtn").innerText = "Place Order (POS Alert)";
-      document.getElementById("phoneError").innerText = "Please enter a valid 10-digit mobile number.";
-      document.getElementById("addressError").innerText = "Please enter your address.";
-    } else {
-      document.getElementById("storeTitle").innerText = "SRR కిరాణా & జనరల్ స్టోర్";
-      document.getElementById("storeSubtitle").innerText = "తాజా సరకులు మీ ఇంటి వద్దకే";
-      langBtn.innerText = "English లో చూడండి";
-      document.getElementById("btnCust").innerText = "కస్టమర్ వ్యూ";
-      document.getElementById("btnPos").innerText = "POS వ్యూ 🔒";
-      document.getElementById("nameLabel").innerText = "కస్టమర్ పేరు *";
-      document.getElementById("phoneLabel").innerText = "మొబైల్ నంబర్ *";
-      document.getElementById("addressLabel").innerText = "చిరునామా (హోం డెలివరీ అయితే) *";
-      document.getElementById("orderBtn").innerText = "ఆర్డర్ పంపండి (POS అలర్ట్)";
-      document.getElementById("phoneError").innerText = "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.";
-      document.getElementById("addressError").innerText = "దయచేసి చిరునామా నమోదు చేయండి.";
-    }
+    currentLang = currentLang === "te" ? "en" : "te";
+    document.getElementById("langBtn").innerText = currentLang === "en" ? "తెలుగులో చూడండి" : "English లో చూడండి";
+    document.getElementById("storeTitle").innerText = currentLang === "en" ? "SRR Kiranam & General Store" : "SRR కిరాణా & జనరల్ స్టోర్";
+    document.getElementById("btnCust").innerText = currentLang === "en" ? "Customer View" : "కస్టమర్ వ్యూ";
+    document.getElementById("btnPos").innerText = currentLang === "en" ? "POS View 🔒" : "POS వ్యూ 🔒";
+    document.getElementById("nameLabel").innerText = currentLang === "en" ? "Customer Name *" : "కస్టమర్ పేరు *";
+    document.getElementById("phoneLabel").innerText = currentLang === "en" ? "Mobile Number *" : "మొబైల్ నంబర్ *";
+    document.getElementById("deliveryLabel").innerText = currentLang === "en" ? "Delivery Mode *" : "డెలివరీ విధానం *";
+    document.getElementById("addressLabel").innerText = currentLang === "en" ? "Address (Home Delivery) *" : "చిరునామా (హోం డెలివరీ అయితే) *";
+    document.getElementById("paymentLabel").innerText = currentLang === "en" ? "Payment Mode *" : "చెల్లింపు విధానం (Payment Mode) *";
+    document.getElementById("orderBtn").innerText = currentLang === "en" ? "Place Order (POS Alert)" : "ఆర్డర్ పంపండి (POS అలర్ట్)";
 
     renderProducts();
     updateCart();
   };
 
   renderProducts();
+  renderPosOrders();
 </script>
 </body>
 </html>
