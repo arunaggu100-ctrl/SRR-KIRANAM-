@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SRR కిరాణా &amp; జనరల్ స్టోర్ — కస్టమర్ ఆర్డరింగ్</title>
+  <title>SRR కిరాణా & జనరల్ స్టోర్ — కస్టమర్ ఆర్డరింగ్</title>
   <style>
     :root { --primary: #1b5e20; --accent: #ff6f00; --bg: #f6f8f6; --card: #ffffff; --text: #1f2937; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -41,7 +41,7 @@
 </head>
 <body>
 <header>
-  <h1>SRR కిరాణా &amp; జనరల్ స్టోర్</h1>
+  <h1>SRR కిరాణా & జనరల్ స్టోర్</h1>
   <p>నస్పూర్, మంచిర్యాల • ఫోన్ / WhatsApp: 7780727874 • UPI: 7780727874-3@ybl</p>
 </header>
 
@@ -74,7 +74,6 @@
 </div>
 
 <script type="module">
-  // 1. Firebase Realtime Database SDK (మీ Firebase Config ఇక్కడ ఉంచండి)
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
@@ -336,7 +335,6 @@
 
     let syncedToCloud = false;
     try {
-      // A. Firebase Realtime DB పుష్ (క్రాస్-డివైస్ రియల్-టైమ్ అలారం కోసం)
       if (db) {
         const newRef = push(ref(db, "orders"));
         await set(newRef, orderPayload);
@@ -350,14 +348,11 @@
       btn.textContent = "ఆర్డర్ పంపండి (POS అలారం ట్రిగ్గర్)";
     }
 
-    // B. Same-device / Fallback Sync (LocalStorage + BroadcastChannel)
     saveOrderLocally(orderPayload);
 
-    // Clear cart after order is captured to avoid duplicate submissions
     for (const key of Object.keys(cart)) delete cart[key];
     renderProducts();
 
-    // C. UPI చెల్లింపు మరియు WhatsApp నిర్ధారణ లింకులు
     const upiUrl = payMethod === "UPI"
       ? `upi://pay?pa=${encodeURIComponent(STORE_UPI)}&pn=${encodeURIComponent("SRR KIRANAM")}&am=${total}&cu=INR&tn=${encodeURIComponent(orderId)}`
       : null;
