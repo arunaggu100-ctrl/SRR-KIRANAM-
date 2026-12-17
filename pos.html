@@ -1,63 +1,49 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="te"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8" /&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
-  &lt;title&gt;SRR KIRANAM — POS బిల్లింగ్ &amp; లైవ్ ఆర్డర్ అలారం&lt;/title&gt;
-  &lt;style&gt;
-    :root { --bg: #0f172a; --panel: #1e293b; --accent: #22c55e; --alert: #ef4444; --warn: #f59e0b; --text: #f8fafc; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { background: #020617; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-    header h1 { margin: 0; font-size: 1.1rem; }
-    .controls { display: flex; gap: 8px; align-items: center; }
-    button { border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
-    .btn-arm { background: var(--accent); color: #052e16; }
-    .btn-test { background: #334155; color: #fff; }
-    .btn-stop { background: var(--alert); color: #fff; animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-    .alarm-banner { display: none; background: var(--alert); color: #fff; padding: 14px 18px; font-weight: 700; justify-content: space-between; align-items: center; }
-    .alarm-banner.active { display: flex; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .order-card { background: var(--panel); border-radius: 12px; padding: 14px; margin-bottom: 12px; border-left: 5px solid var(--accent); }
-    .order-card.new { border-left-color: var(--alert); box-shadow: 0 0 0 2px rgba(239,68,68,.5); }
-    .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: #334155; }
-    .badge.NEW { background: var(--alert); }
-    .badge.ACCEPTED { background: #2563eb; }
-    .badge.PACKING { background: var(--warn); color: #111; }
-    .badge.DELIVERED { background: var(--accent); color: #052e16; }
-    ul { margin: 8px 0; padding-left: 18px; color: #cbd5e1; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .actions button { background: #334155; color: #fff; font-size: .85rem; }
-    .actions button.primary { background: var(--accent); color: #052e16; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;header&gt;
-  &lt;div&gt;
-    &lt;h1&gt;SRR KIRANAM POS &amp; ఆర్డర్ అలారం కౌంటర్&lt;/h1&gt;
-    &lt;small style="color:#94a3b8;"&gt;UPI: 7780727874-3@ybl • మొబైల్/WhatsApp: 7780727874&lt;/small&gt;
-  &lt;/div&gt;
-  &lt;div class="controls"&gt;
-    &lt;button id="armBtn" class="btn-arm" onclick="armAlarmAudio()"&gt;🔔 అలారం ఆడియో ఆన్ చేయండి&lt;/button&gt;
-    &lt;button class="btn-test" onclick="triggerBeep()"&gt;🔊 టెస్ట్ బీప్&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/header&gt;
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRR కిరాణా & జనరల్ స్టోర్ — POS అలర్ట్</title>
+  <style>
+    :root { --primary: #1b5e20; --accent: #ff6f00; --bg: #f8fafc; --text: #1f2937; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    header { background: var(--primary); color: #fff; padding: 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .status-badge { background: #10b981; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: .85rem; font-weight: 700; }
+    .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .order-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.05); border-left: 5px solid var(--accent); }
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+    .order-id { font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+    .order-meta { font-size: .85rem; color: #64748b; margin-bottom: 8px; }
+    .items-list { margin: 12px 0; padding: 0; list-style: none; font-size: .9rem; }
+    .items-list li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #f1f5f9; }
+    .order-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 12px; font-weight: 700; }
+    .order-total { font-size: 1.1rem; color: var(--primary); }
+    .no-orders { text-align: center; color: #64748b; margin-top: 50px; font-size: 1.1rem; }
+    .alert-sound { display: none; }
+  </style>
+</head>
+<body>
 
-&lt;div id="alarmBanner" class="alarm-banner"&gt;
-  &lt;span id="alarmText"&gt;🚨 కొత్త కస్టమర్ ఆర్డర్ వచ్చింది!&lt;/span&gt;
-  &lt;button class="btn-stop" onclick="acknowledgeAlarm()"&gt;అలారం ఆపండి &amp; అంగీకరించండి (ACK)&lt;/button&gt;
-&lt;/div&gt;
+<header>
+  <div>
+    <h1>SRR కిరాణా & జనరల్ స్టోర్ — కౌంటర్ POS</h1>
+    <p>కొత్త ఆర్డర్ల కోసం వేచి ఉంది...</p>
+  </div>
+  <div class="status-badge" id="liveStatus">● లైన్ కనెక్టైంది</div>
+</header>
 
-&lt;div class="wrap"&gt;
-  &lt;h2&gt;లైవ్ కస్టమర్ ఆర్డర్లు (Live Order Queue)&lt;/h2&gt;
-  &lt;div id="ordersList"&gt;&lt;/div&gt;
-&lt;/div&gt;
+<div id="ordersContainer" class="orders-grid">
+  <div class="no-orders">సేకరణలో కొత్త ఆర్డర్లు లేవు. కస్టమర్ ఆర్డర్ చేయగానే ఇక్కడ కనిపిస్తాయి.</div>
+</div>
 
-&lt;script type="module"&gt;
+<!-- అలర్ట్ శబ్దం కోసం (Audio Alert) -->
+<audio id="alertSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-facility-alarm-sound-999.mp3" type="audio/mpeg">
+</audio>
+
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const firebaseConfig = {
     apiKey: "YOUR_FIREBASE_API_KEY",
@@ -66,133 +52,65 @@
     projectId: "YOUR_PROJECT"
   };
 
-  let db = null;
-  try {
-    if (!firebaseConfig.apiKey.startsWith("YOUR_")) {
-      const app = initializeApp(firebaseConfig);
-      db = getDatabase(app);
-    }
-  } catch (e) { console.warn("Local POS mode", e); }
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
 
-  let audioCtx = null;
-  let alarmTimer = null;
-  let activeAlertOrder = null;
-  const seenOrderIds = new Set();
-  const SYNC_CHANNEL = new BroadcastChannel("srr_kiranam_orders");
+  const container = document.getElementById("ordersContainer");
+  const audio = document.getElementById("alertSound");
 
-  // బ్రౌజర్ ఆటోప్లే నిబంధన కోసం మొదటి క్లిక్‌తో AudioContext అన్‌లాక్
-  window.armAlarmAudio = function () {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    document.getElementById("armBtn").textContent = "✅ అలారం ఆడియో సిద్ధంగా ఉంది";
-    triggerBeep();
-  };
+  onValue(ref(db, "orders"), (snapshot) => {
+    const data = snapshot.val();
+    container.innerHTML = "";
 
-  window.triggerBeep = function () {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const now = audioCtx.currentTime;
-    [880, 1175, 880].forEach((freq, idx) =&gt; {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "square";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.16);
-      gain.gain.setValueAtTime(0.28, now + idx * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.14);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now + idx * 0.16);
-      osc.stop(now + idx * 0.16 + 0.15);
-    });
-  };
-
-  function startContinuousAlarm(order) {
-    activeAlertOrder = order;
-    document.getElementById("alarmText").textContent = `🚨 కొత్త ఆర్డర్ ${order.orderId}: ${order.customerName} — ₹${order.total} (${order.deliveryMode})`;
-    document.getElementById("alarmBanner").classList.add("active");
-    triggerBeep();
-    if (!alarmTimer) {
-      alarmTimer = setInterval(triggerBeep, 2500);
-    }
-  }
-
-  window.acknowledgeAlarm = async function () {
-    if (alarmTimer) { clearInterval(alarmTimer); alarmTimer = null; }
-    document.getElementById("alarmBanner").classList.remove("active");
-    if (activeAlertOrder) {
-      await setOrderStatus(activeAlertOrder._key || activeAlertOrder.orderId, "ACCEPTED", true);
-      activeAlertOrder = null;
-    }
-  };
-
-  window.setOrderStatus = async function (keyOrId, status, ack = true) {
-    if (db &amp;&amp; keyOrId &amp;&amp; !keyOrId.startsWith("SRR-")) {
-      await update(ref(db, `orders/${keyOrId}`), { status, alarmAck: ack });
-    }
-    const list = JSON.parse(localStorage.getItem("srr_orders_v1") || "[]");
-    const updated = list.map(o =&gt; (o._key === keyOrId || o.orderId === keyOrId) ? { ...o, status, alarmAck: ack } : o);
-    localStorage.setItem("srr_orders_v1", JSON.stringify(updated));
-    renderOrders(updated);
-  };
-
-  function handleIncomingOrders(orders) {
-    orders.sort((a, b) =&gt; (b.createdAt || 0) - (a.createdAt || 0));
-    renderOrders(orders);
-    const unackedNew = orders.find(o =&gt; o.status === "NEW" &amp;&amp; !o.alarmAck);
-    if (unackedNew &amp;&amp; !seenOrderIds.has(unackedNew.orderId)) {
-      seenOrderIds.add(unackedNew.orderId);
-      startContinuousAlarm(unackedNew);
-    }
-  }
-
-  function renderOrders(orders) {
-    const box = document.getElementById("ordersList");
-    if (!orders.length) {
-      box.innerHTML = "&lt;p style='color:#94a3b8;'&gt;ఇంకా కొత్త ఆర్డర్లు రాలేదు. కస్టమర్ ఆర్డర్ పెట్టిన వెంటనే ఇక్కడ అలారం మోగుతుంది.&lt;/p&gt;";
+    if (!data) {
+      container.innerHTML = '<div class="no-orders">సేకరణలో కొత్త ఆర్డర్లు లేవు. కస్టమర్ ఆర్డర్ చేయగానే ఇక్కడ కనిపిస్తాయి.</div>';
       return;
     }
-    box.innerHTML = orders.map(o =&gt; {
-      const k = o._key || o.orderId;
-      const itemsHtml = (o.items || []).map(i =&gt; `&lt;li&gt;${i.name} (${i.unit}) × ${i.qty} = ₹${i.subtotal}&lt;/li&gt;`).join("");
-      return `
-        &lt;div class="order-card ${o.status === 'NEW' ? 'new' : ''}"&gt;
-          &lt;div class="row"&gt;
-            &lt;strong&gt;${o.orderId} • ${o.customerName} (${o.customerPhone})&lt;/strong&gt;
-            &lt;span class="badge ${o.status}"&gt;${o.status}&lt;/span&gt;
-          &lt;/div&gt;
-          &lt;div style="font-size:.85rem;color:#94a3b8;margin-top:4px;"&gt;
-            విధానం: ${o.deliveryMode} | చిరునామా: ${o.address || '-'} | చెల్లింపు: ${o.paymentMethod} | మొత్తం: &lt;strong&gt;₹${o.total}&lt;/strong&gt;
-          &lt;/div&gt;
-          &lt;ul&gt;${itemsHtml}&lt;/ul&gt;
-          &lt;div class="actions"&gt;
-            &lt;button class="primary" onclick="setOrderStatus('${k}', 'ACCEPTED', true)"&gt;✅ అంగీకరించు&lt;/button&gt;
-            &lt;button onclick="setOrderStatus('${k}', 'PACKING', true)"&gt;📦 ప్యాకింగ్&lt;/button&gt;
-            &lt;button onclick="setOrderStatus('${k}', 'OUT_FOR_DELIVERY', true)"&gt;🛵 డెలివరీకి పంపు&lt;/button&gt;
-            &lt;button onclick="setOrderStatus('${k}', 'DELIVERED', true)"&gt;🏁 పూర్తయింది&lt;/button&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;`;
-    }).join("");
-  }
 
-  // Firebase Live Listener
-  if (db) {
-    onValue(ref(db, "orders"), (snap) =&gt; {
-      const val = snap.val() || {};
-      const arr = Object.entries(val).map(([_key, v]) =&gt; ({ _key, ...v }));
-      handleIncomingOrders(arr);
+    const orders = Object.values(data)
+      .filter(o => o.status === "NEW")
+      .sort((a, b) => b.createdAt - a.createdAt);
+
+    if (orders.length === 0) {
+      container.innerHTML = '<div class="no-orders">ప్రస్తుతం పెండింగ్ ఆర్డర్లు లేవు.</div>';
+      return;
+    }
+
+    // కొత్త ఆర్డర్ వచ్చినప్పుడు అలర్ట్ సౌండ్
+    try { audio.play().catch(() => {}); } catch(e) {}
+
+    orders.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "order-card";
+
+      const itemsHtml = (order.items || []).map(i => `
+        <li>
+          <span>${i.name} × ${i.qty}</span>
+          <span>₹${i.subtotal}</span>
+        </li>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="order-header">
+          <span class="order-id">${order.orderId}</span>
+          <span>${order.deliveryMode === 'HOME_DELIVERY' ? '🏠 హోమ్ డెలివరీ' : '🏪 స్టోర్ పికప్'}</span>
+        </div>
+        <div class="order-meta">
+          <strong>కస్టమర్:</strong> ${order.customerName} (${order.customerPhone})
+          ${order.address ? `<br><strong>చిరునామా:</strong> ${order.address}` : ''}
+        </div>
+        <ul class="items-list">
+          ${itemsHtml}
+        </ul>
+        <div class="order-footer">
+          <span>మొత్తం:</span>
+          <span class="order-total">₹${order.total}</span>
+        </div>
+      `;
+
+      container.appendChild(card);
     });
-  } else {
-    // LocalStorage &amp; BroadcastChannel Listener
-    handleIncomingOrders(JSON.parse(localStorage.getItem("srr_orders_v1") || "[]"));
-    window.addEventListener("storage", (e) =&gt; {
-      if (e.key === "srr_orders_v1") handleIncomingOrders(JSON.parse(e.newValue || "[]"));
-    });
-    SYNC_CHANNEL.onmessage = (e) =&gt; {
-      if (e.data?.type === "NEW_ORDER") {
-        handleIncomingOrders(JSON.parse(localStorage.getItem("srr_orders_v1") || "[]"));
-      }
-    };
-  }
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+  });
+</script>
+</body>
+</html>
